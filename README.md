@@ -2,7 +2,7 @@
 
 Cursor Agent Skill：教學頻道 YouTube 封面設計，並經 **OpenRouter Image API** 產圖。
 
-**Version：** 1.4
+**Version：** 1.5
 
 ## 用途
 
@@ -10,7 +10,7 @@ Cursor Agent Skill：教學頻道 YouTube 封面設計，並經 **OpenRouter Ima
 
 - 一組超大主標題（預設不加副標橫幅）
 - 主題小彩蛋／塗鴉構想
-- 預設風格擇一（對齊 `template-style.png` 六種）
+- 按主題自由設計原創角色，採用扁平柔和卡通風
 - 透過 OpenRouter（`google/gemini-3.1-flash-lite-image`）生成 16:9 封面
 
 ## 安裝（Cursor）
@@ -22,8 +22,8 @@ Cursor Agent Skill：教學頻道 YouTube 封面設計，並經 **OpenRouter Ima
 
 核心檔案為 `SKILL.md`。參考資產：
 
-- `character-sample.png` — Character Anchor（唯一角色）
-- `template-style.png` — 構圖／風格參考（忽略圖中人物）
+- `character-sample.png` — 舊版博士示例，預設不使用
+- `template-style.png` — 舊版構圖示例，非新版風格標準，預設不使用
 
 ## OpenRouter 產圖設定
 
@@ -52,26 +52,28 @@ copy .env.example .env
 python scripts/gen_thumbnail.py --prompt "flat blue circle icon test" --out output/test.png
 ```
 
-正式產圖（帶角色錨點）：
+正式產圖（自由設計角色）：
 
 ```bash
 python scripts/gen_thumbnail.py \
   --prompt "<完整封面提示詞>" \
-  --out output/thumbnail.png \
-  --ref character-sample.png
+  --out output/thumbnail.png
 ```
 
 依賴：`pip install requests`
 
-## 角色錨點摘要
-
-- 唯一來源：`character-sample.png` 卡通博士
-- ★ 100% 原用外型；禁止改臉／換衣／加眼鏡／改成 3D
-- 姿勢與道具可依主題新創，外型特徵不可變
-- 2D 扁平向量貼紙風 + 白色粗描邊
-- 【左人右字】半身大特寫，角色佔畫面左側約 35%～45% 寬度
+## 角色與風格
+- 按主題自由設計原創卡通人物、動物或擬人化角色，不固定使用博士。
+- 2D 扁平柔和卡通風：圓潤造型、柔和配色、簡潔線條及輕微陰影。
+- 左角色右文字，半身大特寫，角色佔寬度約 35%～45%。
+- 只有使用者要求時才附上指定參考圖。
 
 ## Changelog
+
+### 1.5
+- 改為自由設計原創角色及扁平柔和卡通風，取消預設角色參考圖。
+
+以下為舊版歷史，不代表目前規則。
 
 ### 1.4
 - 文字預設改為「只要主標題」；禁止自行加副標橫幅（如幼兒入門／適用對象）

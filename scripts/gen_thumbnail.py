@@ -3,7 +3,7 @@
 
 Usage:
     python scripts/gen_thumbnail.py --prompt "..." --out output/thumb.png
-    python scripts/gen_thumbnail.py --prompt "..." --out output/thumb.png --ref character-sample.png
+    python scripts/gen_thumbnail.py --prompt "..." --out output/thumb.png --ref user-reference.png
 
 Loads .env from the skill root (or CWD). Never commit API keys.
 """
@@ -74,7 +74,7 @@ def main() -> int:
         "--ref",
         action="append",
         default=[],
-        help="Reference image path (repeatable). Prefer character-sample.png",
+        help="Optional user-requested reference image path (repeatable). Omit for original characters",
     )
     args = parser.parse_args()
 

@@ -54,14 +54,14 @@ Content-Type: application/json
 }
 ```
 
-### 建議：帶角色參考圖（Character Anchor）
+### 可選：使用者指定參考圖
 
-為鎖定 `character-sample.png` 博士外型，請用 `input_references` 傳入參考圖（HTTPS URL 或 base64 data URL）：
+預設自由設計角色，不傳入參考圖。只有使用者要求時才用 input_references 傳入其指定圖片：
 
 ```json
 {
   "model": "google/gemini-3.1-flash-lite-image",
-  "prompt": "Use the attached character as Character Anchor. Keep identity 100% identical. ...",
+  "prompt": "Use the user-requested reference traits. Soft flat 2D cartoon illustration. MAIN TITLE ONLY. ...",
   "aspect_ratio": "16:9",
   "resolution": "1K",
   "n": 1,
@@ -76,7 +76,7 @@ Content-Type: application/json
 }
 ```
 
-風格構圖可再附上 `template-style.png`（僅學 layout／色盤；提示詞須聲明勿沿用該圖人物）。
+預設不附加舊版角色及風格示例圖片。
 
 ### 成功回應
 
@@ -119,10 +119,10 @@ curl.exe -x $env:PROXY_URL `
 
 ## 5. 與本 Skill 的對應
 
-1. 依 `SKILL.md` 選動作、風格、一組主標題（預設無副標）→ 組出英文／中文混合提示詞  
-2. 強制附上 Character Anchor 鎖定句 + `MAIN TITLE ONLY` +（建議）`character-sample.png` 參考圖  
-3. `POST` 到 Image API，`aspect_ratio=16:9`  
-4. 存檔並向使用者說明動作／風格選擇理由  
+1. 依 `SKILL.md` 選動作、風格、一組主標題（預設無副標）→ 組出英文／中文混合提示詞
+2. 指定原創角色、扁平柔和卡通風與 MAIN TITLE ONLY；只有使用者要求時才附參考圖
+3. `POST` 到 Image API，`aspect_ratio=16:9`
+4. 存檔並向使用者說明動作／風格選擇理由
 
 官方文件：
 
