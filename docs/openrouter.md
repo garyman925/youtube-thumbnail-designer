@@ -8,7 +8,7 @@
 copy .env.example .env
 ```
 
-編輯 `.env`，只填這一行（其餘可沿用預設）：
+編輯 `.env` 填入金鑰；如需代理，另行填入自己的 `PROXY_URL`：
 
 ```env
 OPENROUTER_API_KEY=sk-or-v1-你的金鑰
@@ -23,7 +23,7 @@ OPENROUTER_API_KEY=sk-or-v1-你的金鑰
 | 變數 | 必填 | 預設 | 說明 |
 |------|------|------|------|
 | `OPENROUTER_API_KEY` | 是 | （空） | Bearer token |
-| `PROXY_URL` | 建議 | `http://tyapi.ilearner.space:12545` | HTTP/HTTPS proxy |
+| `PROXY_URL` | 建議 | （空） | 自行填寫 HTTP/HTTPS proxy |
 | `OPENROUTER_IMAGE_MODEL` | 否 | `google/gemini-3.1-flash-lite-image` | 產圖模型 slug |
 | `OPENROUTER_IMAGE_API_URL` | 否 | `https://openrouter.ai/api/v1/images` | 專用 Image API |
 | `OPENROUTER_API_URL` | 否 | `https://openrouter.ai/api/v1/chat/completions` | 僅非專用產圖時用 |
@@ -106,7 +106,7 @@ PowerShell（先載入 `.env` 或手動設變數）：
 
 ```powershell
 $env:OPENROUTER_API_KEY = "sk-or-v1-..."
-$env:PROXY_URL = "http://tyapi.ilearner.space:12545"
+$env:PROXY_URL = "<YOUR_PROXY_URL>"
 
 curl.exe -x $env:PROXY_URL `
   -X POST "https://openrouter.ai/api/v1/images" `

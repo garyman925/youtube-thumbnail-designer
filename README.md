@@ -33,7 +33,7 @@ Cursor Agent Skill：教學頻道 YouTube 封面設計，並經 **OpenRouter Ima
 copy .env.example .env
 ```
 
-2. 在 `.env` 填入 `OPENROUTER_API_KEY=`（其餘已預填 proxy 與模型）。
+2. 在 `.env` 填入 `OPENROUTER_API_KEY=`；如需代理，另行填入自己的 `PROXY_URL`。
 
 3. 完整說明見 [docs/openrouter.md](docs/openrouter.md)。
 
@@ -43,7 +43,7 @@ copy .env.example .env
 |------|-----|
 | Model | `google/gemini-3.1-flash-lite-image` |
 | Image API | `https://openrouter.ai/api/v1/images` |
-| Proxy | `http://tyapi.ilearner.space:12545` |
+| Proxy | 未設定；按需要自行填寫 `PROXY_URL` |
 | Aspect | `16:9` |
 
 煙霧測試：
